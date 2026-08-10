@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Lukup.Providers</RootNamespace>
+    <!-- No ProjectReference to Lukup.Core, deliberately. Core targets
+         net8.0-windows (DPAPI is Windows-only), and a plain net8.0 project
+         cannot reference a windows-flavored one. More importantly, provider
+         logic (HTTP calls, JSON/SSE parsing) has no business knowing about
+         settings or key storage — that wiring lives in ProviderFactory in
+         the App project instead. -->
+  </PropertyGroup>
+
+</Project>

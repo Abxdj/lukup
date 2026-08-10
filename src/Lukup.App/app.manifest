@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="Lukup.app"/>
+
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <!--
+        PerMonitorV2 is REQUIRED for this app to work on mixed-DPI multi-monitor
+        setups. Without it, Windows DPI-virtualizes the process: GetSystemMetrics
+        and CopyFromScreen report/read coordinates in the primary monitor's scaled
+        space, so a secondary monitor at a different scale factor gets captured
+        from the wrong pixel region and then bitmap-stretched by the OS.
+        That is exactly the "stretched/misaligned across two screens" bug.
+
+        Both entries are present deliberately: the 2016 dpiAwareness element is
+        what modern Windows reads; the 2005 dpiAware element is the fallback for
+        older versions.
+      -->
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/pm</dpiAware>
+    </windowsSettings>
+  </application>
+
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <!-- Windows 10/11 -->
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+    </application>
+  </compatibility>
+</assembly>

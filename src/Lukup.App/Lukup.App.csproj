@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!--
+      UseWindowsForms is here for two reasons now:
+        1. It brings in System.Drawing (Bitmap, Graphics) used by ScreenCapture.
+           Without it you'd need an explicit System.Drawing.Common PackageReference.
+        2. The planned tray icon needs System.Windows.Forms.NotifyIcon (WPF has
+           no built-in equivalent).
+      It is NO LONGER needed for SystemInformation.VirtualScreen — monitor
+      geometry now comes from P/Invoke in MonitorEnumerator, because the WinForms
+      value is DPI-virtualized and broke mixed-DPI setups.
+
+      Cost of keeping it: System.Drawing and System.Windows.Forms land in scope
+      via implicit usings, so WPF/GDI type names collide, and System.IO drops
+      out of the implicit set. Both are handled once in GlobalUsings.cs — read
+      that file before adding new files here.
+    -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Lukup</AssemblyName>
+    <RootNamespace>Lukup.App</RootNamespace>
+
+    <!--
+      REQUIRED for correct multi-monitor capture. Declares PerMonitorV2 DPI
+      awareness; without it Windows virtualizes coordinates and mixed-DPI
+      captures come out stretched. Matched pair with MonitorEnumerator.
+    -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!--
+      WFAC010 tells WinForms apps to move DPI config out of the manifest and use
+      Application.SetHighDpiMode / ApplicationHighDpiMode instead. That advice
+      does not apply here and following it would REGRESS the mixed-DPI fix:
+        - This is a WPF app; UseWindowsForms is only on for System.Drawing and
+          the future NotifyIcon. The WinForms startup path that SetHighDpiMode
+          hooks into is never executed.
+        - DPI awareness must be established before the first window is created.
+          The manifest guarantees that at process start; the runtime API does not.
+      Suppressed deliberately. Do not "fix" this by removing the manifest.
+    -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Lukup.Providers\Lukup.Providers.csproj" />
+    <ProjectReference Include="..\Lukup.Core\Lukup.Core.csproj" />
+  </ItemGroup>
+
+</Project>
