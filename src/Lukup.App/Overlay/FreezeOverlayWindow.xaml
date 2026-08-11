@@ -1,0 +1,37 @@
+<Window x:Class="Lukup.App.Overlay.FreezeOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        WindowStartupLocation="Manual"
+        ResizeMode="NoResize"
+        Topmost="True"
+        Cursor="Cross">
+    <!--
+        Position and size are NOT set here or via Left/Top/Width/Height, which
+        are DIPs. This window is placed with SetWindowPos in PHYSICAL pixels
+        (see code-behind) so it lands exactly on its monitor regardless of that
+        monitor's scale factor.
+
+        The Image uses Stretch="Fill" against a bitmap slice whose pixel
+        dimensions exactly match the monitor's physical size, so the mapping is
+        1:1 — no resampling, no stretch artifact.
+    -->
+    <Grid>
+        <Image x:Name="FrozenScreenImage" Stretch="Fill" />
+        <Rectangle Fill="Black" Opacity="0.15" />
+        <Canvas x:Name="LassoCanvas" Background="Transparent" />
+
+        <!-- Current shape mode. Without this the Tab cycle is invisible: the
+             user has no way to know which shape is active before they drag. -->
+        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                Margin="0,0,0,36" Padding="12,6"
+                CornerRadius="6" Background="#CC1A1A1A">
+            <TextBlock x:Name="ShapeHint" Text="Lasso  ·  Tab to change"
+                       FontFamily="{DynamicResource UiFont}"
+                       FontSize="12" Foreground="#FFEDEDEB" />
+        </Border>
+    </Grid>
+</Window>

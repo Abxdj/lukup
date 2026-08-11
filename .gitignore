@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+publish/
+TestResults/
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS / OneDrive
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Misc
+*.log
+*.nupkg
